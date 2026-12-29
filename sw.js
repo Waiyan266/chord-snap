@@ -1,14 +1,14 @@
-const CACHE_NAME = 'chord-snap-cache-v3';
+const CACHE_NAME = 'chord-snap-cache-v4';
 const CACHE_PREFIX = 'chord-snap-cache-';
 
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
+  './manifest.json?v=4',
   './style.css?v=3',
   './script.js?v=3',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-192.png?v=4',
+  './icons/icon-512.png?v=4'
 ];
 
 self.addEventListener('install', (event) => {
