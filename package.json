@@ -1,0 +1,16 @@
+{
+  "name": "chord-snap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first digital guitar songbook with ChordPro viewer, transpose, chord diagrams, and metronome.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check script.js && node --check sw.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check script.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
