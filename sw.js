@@ -1,14 +1,15 @@
-const CACHE_NAME = 'chord-snap-cache-v4';
+const CACHE_NAME = 'chord-snap-cache-v5';
 const CACHE_PREFIX = 'chord-snap-cache-';
+const REPO_SCOPE = '/chord-snap/';
 
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json?v=4',
-  './style.css?v=3',
-  './script.js?v=3',
-  './icons/icon-192.png?v=4',
-  './icons/icon-512.png?v=4'
+  '/chord-snap/',
+  '/chord-snap/index.html',
+  '/chord-snap/manifest.json?v=5',
+  '/chord-snap/style.css?v=5',
+  '/chord-snap/script.js?v=5',
+  '/chord-snap/icons/icon-192.png?v=5',
+  '/chord-snap/icons/icon-512.png?v=5'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,8 +37,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const scopePath = new URL(self.registration.scope).pathname;
-  if (!url.pathname.startsWith(scopePath)) return;
+  if (!url.pathname.startsWith(REPO_SCOPE)) return;
 
   // Network-first so new deployments always show up right away, with offline cache fallback
   event.respondWith(
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(event.request).then((cached) => {
           if (cached) return cached;
-          return caches.match('./index.html');
+          return caches.match('/chord-snap/index.html').then((fallback) => fallback || caches.match('/chord-snap/'));
         })
       )
   );

@@ -11,13 +11,13 @@
   <meta name="description" content="Offline-first digital guitar songbook with ChordPro viewer, transpose, chord diagrams, and metronome." />
   <meta property="og:title" content="ChordSnap — Guitar Songbook" />
   <meta property="og:description" content="Offline-first digital guitar songbook with ChordPro viewer, transpose, chord diagrams, and metronome." />
-  <link rel="manifest" href="./manifest.json?v=4" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=4" />
+  <link rel="manifest" href="/chord-snap/manifest.json?v=5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/chord-snap/icons/icon-192.png?v=5" />
+  <link rel="apple-touch-icon" href="/chord-snap/icons/icon-192.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=3" />
+  <link rel="stylesheet" href="/chord-snap/style.css?v=5" />
 </head>
 <body>
   <div id="app">
@@ -494,12 +494,12 @@
     </nav>
   </div>
 
-  <script src="./script.js?v=3"></script>
+  <script src="/chord-snap/script.js?v=5"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker
-          .register('./sw.js', { scope: './' })
+          .register('/chord-snap/sw.js', { scope: '/chord-snap/' })
           .then((reg) => reg.update())
           .catch((err) => console.warn('SW registration skipped:', err));
       });
